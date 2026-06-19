@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - QL Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+
+    <style>
+        body.login-page {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .login-left {
+            flex: 0.85;
+            background: radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.2), transparent 40%), radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.2), transparent 50%), linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 0 5% 0 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+            z-index: 2;
+        }
+
+        .login-logo {
+            position: absolute;
+            top: 40px;
+            left: 8%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-logo-icon {
+            font-size: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .login-logo h2 {
+            font-size: 16px;
+            line-height: 1.4;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .login-left h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 0 0 20px 0;
+            color: #ffffff;
+            white-space: nowrap;
+        }
+
+        .login-desc {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #e2e8f0;
+            margin: 0 0 40px 0;
+            max-width: 480px;
+            font-weight: 400;
+        }
+
+        .login-feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 135%;
+            max-width: none;
+        }
+
+            .login-feature-list div {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                background: rgba(255, 255, 255, 0.08);
+                padding: 16px 20px;
+                border-radius: 12px 0 0 12px;
+                font-size: 16px;
+                font-weight: 500;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-right: none;
+                backdrop-filter: blur(10px);
+                transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+            }
+
+                .login-feature-list div:hover {
+                    transform: translateX(12px);
+                    background: rgba(255, 255, 255, 0.15);
+                    border-color: rgba(255, 255, 255, 0.3);
+                    border-right: none;
+                }
+
+        .login-right {
+            flex: 1.15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc;
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+        }
+
+        .login-card-modern {
+            background: #ffffff;
+            padding: 50px 45px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08), 0 10px 15px -5px rgba(0, 0, 0, 0.03);
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid #f1f5f9;
+            box-sizing: border-box;
+        }
+
+        .login-card-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-small-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .login-card-header h2 {
+            font-size: 28px;
+            color: #0f172a;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .login-card-header p {
+            margin: 10px 0 0 0;
+            font-size: 15px;
+            color: #64748b;
+        }
+
+        .login-right .form-group {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+            .login-right .form-group label {
+                font-size: 15px;
+                font-weight: 600;
+                color: #334155;
+                text-align: left;
+            }
+
+            .login-right .form-group input {
+                padding: 16px 18px;
+                border: 1px solid #cbd5e1;
+                border-radius: 12px;
+                font-size: 16px;
+                outline: none;
+                transition: all 0.3s;
+                background-color: #f8fafc;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+                .login-right .form-group input:focus {
+                    border-color: #1e3a8a;
+                    background-color: #ffffff;
+                    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+                }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+            margin-top: 10px;
+        }
+
+            .login-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 12px 20px -5px rgba(30, 58, 138, 0.4);
+            }
+
+        .error {
+            color: #ef4444;
+            font-size: 14px;
+            text-align: center;
+            margin: 15px 0 0 0;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .login-wrapper {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+            }
+
+            .login-left {
+                clip-path: none;
+                padding: 50px 24px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .login-logo {
+                position: static;
+                justify-content: center;
+                margin-bottom: 40px;
+            }
+
+            .login-left h1 {
+                font-size: 32px;
+                white-space: normal;
+            }
+
+            .login-feature-list {
+                width: 100%;
+            }
+
+                .login-feature-list div {
+                    border-radius: 12px;
+                    border-right: 1px solid rgba(255, 255, 255, 0.1);
+                }
+
+                    .login-feature-list div:hover {
+                        transform: translateY(-4px);
+                    }
+
+            .login-right {
+                padding: 40px 24px;
+                background-color: #ffffff;
+            }
+
+            .login-card-modern {
+                box-shadow: none;
+                padding: 0;
+                border: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="login-wrapper">
+
+        <div class="login-left">
+            <div class="login-logo">
+                <div class="login-logo-icon">🎓</div>
+                <div>
+                    <h2>Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên</h2>
+                </div>
+            </div>
+
+            <h1>Hệ Thống Quản Lý<br>Lý Lịch Sinh Viên</h1>
+
+            <p class="login-desc">
+                Quản lý hồ sơ sinh viên, lớp học, khoa, thông tin tuyển sinh,
+                quá trình học tập và lý lịch cá nhân một cách trực quan.
+            </p>
+
+            <div class="login-feature-list">
+                <div>👥 Quản lý danh sách sinh viên</div>
+                <div>📋 Theo dõi hồ sơ lý lịch</div>
+                <div>🏫 Quản lý lớp học và khoa</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-card-modern">
+                <div class="login-card-header">
+                    <div class="login-small-icon">🔐</div>
+                    <h2>Đăng nhập</h2>
+                    <p>Vui lòng nhập tài khoản để truy cập hệ thống</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Tên đăng nhập</label>
+                    <input id="username" autocomplete="off" placeholder="Nhập admin, giảng viên hoặc MSSV">
+                </div>
+
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input id="password" type="password" autocomplete="off" placeholder="Nhập mật khẩu">
+                </div>
+
+                <button type="button" class="login-btn" onclick="dangNhap()">
+                    Đăng nhập
+                </button>
+
+                <p class="error" id="message"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function dangNhap() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const message = document.getElementById("message");
+
+            message.textContent = "";
+
+            if (username === "" || password === "") {
+                message.textContent = "Vui lòng nhập đầy đủ tài khoản và mật khẩu.";
+                return;
+            }
+
+            if (password !== "123456") {
+                message.textContent = "Sai tài khoản hoặc mật khẩu.";
+                return;
+            }
+
+            if (username.toLowerCase() === "admin") {
+                localStorage.setItem("ql_user", JSON.stringify({
+                    role: "Admin",
+                    username: "admin",
+                    displayName: "Quản trị viên",
+                    maSV: null,
+                    maLop: null
+                }));
+
+                location.href = "index.html";
+                return;
+            }
+
+            if (username.toLowerCase() === "gva") {
+                saveTeacher(username, "DA23TTA", "Giảng viên lớp A");
+                return;
+            }
+
+            if (username.toLowerCase() === "gvb") {
+                saveTeacher(username, "DA23TTB", "Giảng viên lớp B");
+                return;
+            }
+
+            if (username.toLowerCase() === "gvc") {
+                saveTeacher(username, "DA23TTC", "Giảng viên lớp C");
+                return;
+            }
+
+            if (username.toLowerCase() === "gvd") {
+                saveTeacher(username, "DA23TTD", "Giảng viên lớp D");
+                return;
+            }
+
+            // TÀI KHOẢN SINH VIÊN
+            if (username.startsWith("110123")) {
+                let maLop = "DA23TTD";
+
+                if (username.startsWith("1101232")) {
+                    maLop = "DA23TTA";
+                } else if (username.startsWith("1101233")) {
+                    maLop = "DA23TTB";
+                } else if (username.startsWith("1101234")) {
+                    maLop = "DA23TTC";
+                } else {
+                    maLop = "DA23TTD";
+                }
+
+                localStorage.setItem("ql_user", JSON.stringify({
+                    role: "Student",
+                    username: username,
+                    displayName: "Sinh viên",
+                    maSV: username,
+                    maLop: maLop
+                }));
+
+                // ĐIỀU HƯỚNG BẢO MẬT: Bắn thẳng sinh viên vào trang hồ sơ cá nhân
+                location.href = `hoso.html?masv=${username}`;
+                return;
+            }
+
+            message.textContent = "Tài khoản không tồn tại.";
+        }
+
+        function saveTeacher(username, maLop, displayName) {
+            localStorage.setItem("ql_user", JSON.stringify({
+                role: "Teacher",
+                username: username,
+                displayName: displayName,
+                maSV: null,
+                maLop: maLop
+            }));
+
+            location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

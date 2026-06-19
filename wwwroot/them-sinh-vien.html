@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sinh viên - QL Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h2 style="font-size: 16px; line-height: 1.4; margin: 0;">
+                        Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên
+                    </h2>
+                </div>
+            </div>
+
+            <div class="menu-title">TỔNG QUAN</div>
+            <nav class="sidebar-menu">
+                <a href="index.html">🏠 Trang chủ</a>
+            </nav>
+
+            <div class="menu-title">SINH VIÊN</div>
+            <nav class="sidebar-menu">
+                <a href="danh-sach.html">👥 Danh sách SV</a>
+                <a href="hoso.html">📋 Hồ sơ sinh viên</a>
+                <a class="active admin-only teacher-only" href="them-sinh-vien.html">➕ Thêm sinh viên</a>
+            </nav>
+
+            <div class="menu-title">DANH MỤC</div>
+            <nav class="sidebar-menu">
+                <a href="lop.html">🏫 Khoa / Ngành / Lớp</a>
+                <a class="admin-only" href="khoa.html">🏢 Quản lý khoa</a>
+                <a href="khenthuong.html">🏆 Khen thưởng</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div>
+                    <b id="sidebarUserName">Người dùng</b>
+                    <p id="sidebarUserRole">Vai trò</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="app-header">
+                <div>
+                    <h1>➕ Thêm sinh viên mới</h1>
+                    <p>Trang chủ / Sinh viên / Thêm sinh viên</p>
+                </div>
+
+                <div class="header-actions">
+                    <a href="index.html" class="header-btn">🏠 Trang Chủ</a>
+                    <a href="danh-sach.html" class="header-btn primary">📋 Danh sách sinh viên</a>
+                </div>
+            </header>
+
+            <section class="profile-main-panel">
+                <div class="profile-card-header">
+                    <div>
+                        <h2>Thông tin sinh viên</h2>
+                        <p>Nhập đầy đủ thông tin để tạo hồ sơ mới</p>
+                    </div>
+                    <span class="badge-info">Thêm mới</span>
+                </div>
+
+                <form id="studentForm" class="profile-form-modern" autocomplete="off">
+                    <div class="form-section-title">Thông tin cá nhân</div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Mã sinh viên</label>
+                            <input id="maSV" placeholder="VD: 110123160" maxlength="20" required autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số báo danh</label>
+                            <input id="soBaoDanh" placeholder="VD: SBD001" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Họ tên</label>
+                            <input id="hoTen" placeholder="VD: Phan Thanh Phúc" required autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ngày sinh</label>
+                            <input id="ngaySinh" type="date" required autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Giới tính</label>
+                            <select id="gioiTinh">
+                                <option value="false">Nam</option>
+                                <option value="true">Nữ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Nơi sinh</label>
+                            <input id="noiSinh" placeholder="VD: Trà Vinh" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>CCCD</label>
+                            <input id="cccd" placeholder="Gồm 12 chữ số" maxlength="12" pattern="\d{12}" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>SĐT</label>
+                            <input id="sdt" placeholder="VD: 0912345678" maxlength="10" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input id="email" type="email" placeholder="VD: sv@tvu.edu.vn" required autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mã lớp</label>
+                            <input id="maLop" placeholder="VD: DA23TTD" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Địa chỉ & Tuyển sinh</div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Địa chỉ thường trú</label>
+                            <input id="dcThuongTru" placeholder="VD: Phường 5, TP. Trà Vinh, Trà Vinh" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Địa chỉ tạm trú</label>
+                            <input id="dcTamTru" placeholder="VD: KTX Trường ĐH Trà Vinh" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Khu vực</label>
+                            <input id="maKhuVuc" placeholder="VD: KV1, KV2, KV2NT, KV3" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Trường THPT</label>
+                            <input id="kyHieuTruong" placeholder="VD: TV17" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Khối tuyển sinh</label>
+                            <input id="maMon" placeholder="VD: A00, A01, D01" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Năm tốt nghiệp</label>
+                            <input id="namTotNghiep" type="number" min="2000" max="2030" placeholder="VD: 2023" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Điểm</label>
+                            <input id="diem" type="number" step="0.01" min="0" max="30" placeholder="VD: 23.5" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Điểm thưởng</label>
+                            <input id="diemThuong" type="number" step="0.01" min="0" max="10" placeholder="VD: 1.0" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tổng điểm</label>
+                            <input id="tongDiem" type="number" step="0.01" readonly placeholder="Tự động tính" style="background-color: #f0f0f0; cursor: not-allowed;" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">Thông tin khác</div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Số thẻ sinh viên</label>
+                            <input id="soTheSV" placeholder="VD: SV0001" autocomplete="off">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Tôn giáo</label>
+                            <select id="maTonGiao">
+                                <option value="TG00">Không</option>
+                                <option value="TG01">Phật giáo</option>
+                                <option value="TG02">Công giáo</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Quốc tịch</label>
+                            <select id="maQT">
+                                <option value="VN">Việt Nam</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Dân tộc</label>
+                            <select id="maDT">
+                                <option value="DT01">Kinh</option>
+                                <option value="DT02">Khmer</option>
+                                <option value="DT03">Hoa</option>
+                                <option value="DT04">Chăm</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thành phần xuất thân</label>
+                            <select id="maTP">
+                                <option value="TP01">Khác</option>
+                                <option value="TP02" selected>Sinh viên</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="check-row" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 20px;">
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="toChucDoanDang" id="chkDoanVien" value="doan">
+                            Đoàn viên
+                        </label>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Ngày vào Đoàn</label>
+                            <input id="ngayVaoDoan" type="date" autocomplete="off">
+                        </div>
+
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="toChucDoanDang" id="chkDangVien" value="dang">
+                            Đảng viên
+                        </label>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label>Ngày vào Đảng</label>
+                            <input id="ngayVaoDang" type="date" autocomplete="off">
+                        </div>
+
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="toChucDoanDang" id="chkKhong" value="khong" checked>
+                            Không tham gia
+                        </label>
+                    </div>
+
+                    <div class="modern-save-row">
+                        <button type="button" class="btn-back" onclick="location.href='danh-sach.html'">
+                            ← Quay lại
+                        </button>
+
+                        <button type="submit" class="btn-save">
+                            💾 Lưu sinh viên
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("ql_user"));
+
+        if (!user) {
+            location.href = "login.html";
+        } else if (user.role === "Student") {
+            // NẾU LÀ SINH VIÊN: Đuổi về trang xem hồ sơ
+            location.href = `hoso.html?masv=${user.maSV}`;
+        } else {
+            document.getElementById("sidebarUserName").textContent = user.username || "Người dùng";
+            document.getElementById("sidebarUserRole").textContent =
+                user.role === "Admin" ? "Quản trị viên" : "Giảng viên cố vấn";
+
+            if (user.role === "Teacher") {
+                document.querySelectorAll(".admin-only:not(.teacher-only)").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("ql_user");
+            location.href = "login.html";
+        }
+    </script>
+
+    <script src="js/them-sinh-vien.js?v=3"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const diemInput = document.getElementById("diem");
+            const diemThuongInput = document.getElementById("diemThuong");
+            const tongDiemInput = document.getElementById("tongDiem");
+
+            if (diemInput && diemThuongInput && tongDiemInput) {
+                function tinhTongDiem() {
+                    const diem = parseFloat(diemInput.value) || 0;
+                    const diemThuong = parseFloat(diemThuongInput.value) || 0;
+                    tongDiemInput.value = (diem + diemThuong).toFixed(2);
+                }
+
+                diemInput.addEventListener("input", tinhTongDiem);
+                diemThuongInput.addEventListener("input", tinhTongDiem);
+            }
+        });
+    </script>
+</body>
+</html>

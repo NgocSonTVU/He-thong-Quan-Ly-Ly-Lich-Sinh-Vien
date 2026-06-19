@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh sách sinh viên - QL Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h2 style="font-size: 16px; line-height: 1.4; margin: 0;">
+                        Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên
+                    </h2>
+                </div>
+            </div>
+            <div class="menu-title">TỔNG QUAN</div>
+            <nav class="sidebar-menu">
+                <a href="index.html">🏠 Trang chủ</a>
+            </nav>
+
+            <div class="menu-title">SINH VIÊN</div>
+            <nav class="sidebar-menu">
+                <a class="active" href="danh-sach.html">👥 Danh sách SV</a>
+                <a href="hoso.html">📋 Hồ sơ sinh viên</a>
+                <a class="admin-only teacher-only" href="them-sinh-vien.html">➕ Thêm sinh viên</a>
+            </nav>
+
+            <div class="menu-title">DANH MỤC</div>
+            <nav class="sidebar-menu">
+                <a href="lop.html">🏫 Khoa / Ngành / Lớp</a>
+                <a class="admin-only" href="khoa.html">🏢 Quản lý khoa</a>
+                <a href="khenthuong.html">🏆 Khen thưởng</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div>
+                    <b id="sidebarUserName">Người dùng</b>
+                    <p id="sidebarUserRole">Vai trò</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+            <header class="app-header">
+                <div>
+                    <h1>👥 Danh sách sinh viên</h1>
+                    <p>Trang chủ / Sinh viên / Danh sách tổng hợp</p>
+                </div>
+                <div class="header-actions">
+                    <a href="them-sinh-vien.html" class="header-btn primary admin-only teacher-only">
+                        ➕ Thêm sinh viên
+                    </a>
+                </div>
+            </header>
+
+            <section class="profile-main-panel" style="margin: 20px;">
+                <div class="list-toolbar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <div class="search-filter" style="display: flex; gap: 10px; flex: 1; min-width: 300px;">
+                        <input type="text" id="searchTable" placeholder="🔍 Gõ mã hoặc tên sinh viên để tìm nhanh..." style="flex: 2; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+
+                        <select id="filterClass" style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                            <option value="">🏫 Tất cả các lớp</option>
+                            <option value="DA23TTA">DA23TTA</option>
+                            <option value="DA23TTB">DA23TTB</option>
+                            <option value="DA23TTC">DA23TTC</option>
+                            <option value="DA23TTD">DA23TTD</option>
+                        </select>
+                    </div>
+                    <div class="total-count">
+                        <b>Tổng cộng:</b> <span id="totalStudents" style="color: #2563eb; font-size: 1.1em;">0</span> sinh viên
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="modern-table" style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead style="background-color: #f8fafc; border-bottom: 2px solid #e2e8f0;">
+                            <tr>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">STT</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">Mã SV</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">Họ Tên</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">Giới tính</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">Lớp</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569;">Khen thưởng</th>
+                                <th style="padding: 12px; font-weight: 600; color: #475569; text-align: center;">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="7" style="text-align: center; padding: 20px;">Đang tải dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" style="display: flex; justify-content: flex-end; align-items: center; margin-top: 20px; gap: 10px;">
+                    <button style="padding: 8px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">&laquo; Trước</button>
+                    <span style="font-weight: 500; color: #475569;">Trang 1 / 1</span>
+                    <button style="padding: 8px 12px; border: 1px solid #ddd; background: white; border-radius: 4px; cursor: pointer;">Sau &raquo;</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("ql_user"));
+
+        if (!user) {
+            location.href = "login.html";
+        } else if (user.role === "Student") {
+            location.href = `hoso.html?masv=${user.maSV}`;
+        } else {
+            document.getElementById("sidebarUserName").textContent = user.username || "Người dùng";
+            document.getElementById("sidebarUserRole").textContent =
+                user.role === "Admin" ? "Quản trị viên" : "Giảng viên cố vấn";
+
+            if (user.role === "Teacher") {
+                document.querySelectorAll(".admin-only:not(.teacher-only)").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("ql_user");
+            location.href = "login.html";
+        }
+    </script>
+
+    <script src="js/app.js"></script>
+    <script src="js/danh-sach.js?v=999"></script>
+
+</body>
+</html>

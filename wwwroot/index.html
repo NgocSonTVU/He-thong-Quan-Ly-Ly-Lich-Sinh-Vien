@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QL Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h2 style="font-size: 16px; line-height: 1.4; margin: 0;">
+                        Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên
+                    </h2>
+                </div>
+            </div>
+
+            <div class="menu-title">TỔNG QUAN</div>
+            <nav class="sidebar-menu">
+                <a class="active" href="index.html">🏠 Trang chủ</a>
+            </nav>
+
+            <div class="menu-title">SINH VIÊN</div>
+            <nav class="sidebar-menu">
+                <a href="danh-sach.html">👥 Danh sách SV</a>
+                <a href="hoso.html">📋 Hồ sơ sinh viên</a>
+                <a class="admin-only teacher-only" href="them-sinh-vien.html">➕ Thêm sinh viên</a>
+            </nav>
+
+            <div class="menu-title">DANH MỤC</div>
+            <nav class="sidebar-menu">
+                <a href="lop.html">🏫 Khoa / Ngành / Lớp</a>
+                <a class="admin-only" href="khoa.html">🏢 Quản lý khoa</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div>
+                    <b id="sidebarUserName">Người dùng</b>
+                    <p id="sidebarUserRole">Vai trò</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+
+            <header class="app-header">
+                <div>
+                    <h1>🏠 Trang Chủ</h1>
+                    <p>Trang chủ / Tổng quan hệ thống</p>
+                </div>
+
+                <div class="header-actions">
+                    <a href="danh-sach.html" class="header-btn">👥 Danh sách SV</a>
+                    <a href="them-sinh-vien.html" class="header-btn primary admin-only teacher-only">📋 Thêm hồ sơ</a>
+                </div>
+            </header>
+
+            <section class="dashboard-cards">
+                <div class="dash-card">
+                    <div class="dash-icon purple">👥</div>
+                    <div>
+                        <h3 id="studentCount">0</h3>
+                        <p>Tổng sinh viên</p>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="dash-icon blue">📘</div>
+                    <div>
+                        <h3 id="classCount">0</h3>
+                        <p>Lớp học</p>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="dash-icon red">🏢</div>
+                    <div>
+                        <h3 id="facultyCount">11</h3>
+                        <p>Khoa</p>
+                    </div>
+                </div>
+
+                <a href="khenthuong.html" class="stat-card stat-link">
+                    <div class="stat-icon reward-icon">🏆</div>
+                    <div class="stat-info">
+                        <h3 id="rewardCount">0</h3>
+                        <p>Khen thưởng</p>
+                    </div>
+                </a>
+
+                <div class="dash-card">
+                    <div class="dash-icon orange">⚠️</div>
+                    <div>
+                        <h3 id="disciplineCount">0</h3>
+                        <p>Kỷ luật</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel-large">
+                    <div class="panel-title">
+                        <h2>📊 Thống kê sinh viên theo lớp</h2>
+                    </div>
+
+                    <div class="class-stat-list" id="classStats">
+                        <p>Đang tải dữ liệu lớp...</p>
+                    </div>
+                </div>
+
+                <div class="panel-small">
+                    <div class="panel-title between">
+                        <h2>🆕 Sinh viên trong hệ thống</h2>
+                        <a href="danh-sach.html">Xem tất cả →</a>
+                    </div>
+
+                    <div class="mini-student-list" id="miniStudentList">
+                        <p>Đang tải sinh viên...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="table-panel">
+                <div class="panel-title between">
+                    <h2>📋 Danh sách sinh viên</h2>
+
+                    <a href="them-sinh-vien.html" class="btn-add admin-only teacher-only">
+                        + Thêm sinh viên
+                    </a>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã SV</th>
+                            <th>Họ Tên</th>
+                            <th>Email</th>
+                            <th>SĐT</th>
+                            <th>Lớp</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable"></tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("ql_user"));
+
+        if (!user) {
+            location.href = "login.html";
+        } else if (user.role === "Student") {
+            // NẾU LÀ SINH VIÊN: Lập tức đẩy về trang hồ sơ, không cho xem Dashboard
+            location.href = `hoso.html?masv=${user.maSV}`;
+        } else {
+            // Hiển thị tên người dùng dưới góc trái cho Admin và Giảng viên
+            document.getElementById("sidebarUserName").textContent = user.username || "Người dùng";
+            document.getElementById("sidebarUserRole").textContent =
+                user.role === "Admin" ? "Quản trị viên" : "Giảng viên cố vấn";
+
+            if (user.role === "Teacher") {
+                document.querySelectorAll(".admin-only:not(.teacher-only)").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+        }
+    </script>
+
+    <script src="js/app.js"></script>
+
+    <script>
+        async function capNhatSoKhenThuong() {
+            const rewardCount = document.getElementById("rewardCount");
+
+            if (!rewardCount) return;
+
+            try {
+                const response = await fetch("/api/rewards/count");
+                const data = await response.json();
+
+                rewardCount.textContent = data.count;
+            } catch (error) {
+                console.log("Lỗi tải số khen thưởng:", error);
+                rewardCount.textContent = "0";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            capNhatSoKhenThuong();
+
+            // gọi lại sau 1 giây để tránh app.js cũ ghi đè về 0
+            setTimeout(capNhatSoKhenThuong, 1000);
+            setTimeout(capNhatSoKhenThuong, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ sinh viên - Quản Lý Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h2 style="font-size: 16px; line-height: 1.4; margin: 0;">
+                        Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên
+                    </h2>
+                </div>
+            </div>
+
+            <div class="menu-title">TỔNG QUAN</div>
+            <nav class="sidebar-menu">
+                <a href="index.html">🏠 Trang chủ</a>
+            </nav>
+
+            <div class="menu-title">SINH VIÊN</div>
+            <nav class="sidebar-menu">
+                <a href="danh-sach.html">👥 Danh sách SV</a>
+                <a class="active" href="hoso.html">📋 Hồ sơ sinh viên</a>
+                <a class="admin-only teacher-only" href="them-sinh-vien.html">➕ Thêm sinh viên</a>
+            </nav>
+
+            <div class="menu-title">DANH MỤC</div>
+            <nav class="sidebar-menu">
+                <a href="lop.html">🏫 Khoa / Ngành / Lớp</a>
+                <a class="admin-only" href="khoa.html">🏢 Quản lý khoa</a>
+                <a href="khenthuong.html">🏆 Khen thưởng</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div>
+                    <b id="sidebarUserName">Người dùng</b>
+                    <p id="sidebarUserRole">Vai trò</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+
+            <header class="app-header">
+                <div>
+                    <h1>📋 Hồ sơ sinh viên</h1>
+                    <p>Trang chủ / Sinh viên / Xem và chỉnh sửa hồ sơ</p>
+                </div>
+
+                <div class="header-actions">
+                    <a href="index.html" class="header-btn">🏠 Trang chủ</a>
+                    <a href="them-sinh-vien.html" class="header-btn primary admin-only teacher-only">
+                        ➕ Thêm sinh viên
+                    </a>
+                </div>
+            </header>
+
+            <section class="profile-modern-grid">
+
+                <aside class="profile-left-panel">
+                    <div class="panel-title">
+                        <h2>👥 Chọn sinh viên</h2>
+                    </div>
+
+                    <div class="student-search-box">
+                        <input id="searchStudent" placeholder="Tìm mã hoặc họ tên">
+                    </div>
+
+                    <div id="studentList" class="student-list-modern"></div>
+                </aside>
+
+                <section class="profile-main-panel">
+                    <div class="profile-card-header">
+                        <div>
+                            <h2>Thông tin hồ sơ</h2>
+                            <p id="notice">Chọn một sinh viên để xem hồ sơ.</p>
+                        </div>
+
+                        <span class="badge-info">Hồ sơ lý lịch sinh viên</span>
+                    </div>
+
+                    <div class="tabs profile-tabs">
+                        <button class="tab-btn active" data-tab="tab1" type="button">
+                            Cá nhân & Tuyển sinh
+                        </button>
+
+                        <button class="tab-btn" data-tab="tab2" type="button">
+                            Cư trú & Lý lịch
+                        </button>
+
+                        <button class="tab-btn" data-tab="tab4" type="button">
+                            Học tập & Kỷ luật
+                        </button>
+
+                        <button class="tab-btn" data-tab="tab5" type="button">
+                            Chức vụ
+                        </button>
+                    </div>
+
+                    <form id="profileForm" class="profile-form-modern">
+
+                        <div class="tab active" id="tab1">
+                            <div class="form-section-title">Thông tin cá nhân</div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Mã SV</label>
+                                    <input id="MaSV" readonly style="background-color: #f8fafc;">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Số báo danh</label>
+                                    <input id="soBaoDanh">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Họ tên</label>
+                                    <input id="HoTen">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Ngày sinh</label>
+                                    <input id="NgaySinh" type="date">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Giới tính</label>
+                                    <select id="GioiTinh">
+                                        <option value="false">Nam</option>
+                                        <option value="true">Nữ</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Nơi sinh</label>
+                                    <input id="noiSinh">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>CCCD</label>
+                                    <input id="CCCD" maxlength="12">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Số điện thoại</label>
+                                    <input id="SDT" maxlength="10">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input id="Email" type="email">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Mã lớp</label>
+                                    <input id="maLop">
+                                </div>
+                            </div>
+
+                            <div class="form-section-title">Thông tin tuyển sinh</div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Ký hiệu trường THPT</label>
+                                    <input id="KyHieuTruong">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Khu vực tuyển sinh</label>
+                                    <input id="MaKhuVuc">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Khối tuyển sinh</label>
+                                    <input id="MaMon">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Năm tốt nghiệp</label>
+                                    <input id="namTotNghiep" type="number">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Điểm</label>
+                                    <input id="Diem" type="number" step="0.01">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Điểm thưởng</label>
+                                    <input id="DiemThuong" type="number" step="0.01">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Tổng điểm</label>
+                                    <input id="TongDiem" type="number" step="0.01" readonly style="background-color: #f0f0f0; cursor: not-allowed;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab" id="tab2">
+                            <div class="form-section-title">Thông tin khác</div>
+
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Số thẻ sinh viên</label>
+                                    <input id="soTheSV">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Địa chỉ thường trú</label>
+                                    <input id="DC_ThuongTru">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Địa chỉ tạm trú</label>
+                                    <input id="DC_TamTru">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Tôn giáo</label>
+                                    <select id="MaTonGiao">
+                                        <option value="TG00">Không</option>
+                                        <option value="TG01">Phật giáo</option>
+                                        <option value="TG02">Công giáo</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Quốc tịch</label>
+                                    <select id="MaQT">
+                                        <option value="VN">Việt Nam</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Dân tộc</label>
+                                    <select id="MaDT">
+                                        <option value="DT01">Kinh</option>
+                                        <option value="DT02">Khmer</option>
+                                        <option value="DT03">Hoa</option>
+                                        <option value="DT04">Chăm</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Thành phần xuất thân</label>
+                                    <select id="MaTP">
+                                        <option value="TP01">Khác</option>
+                                        <option value="TP02">Sinh viên</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="check-row" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 20px;">
+                                <label style="cursor: pointer;">
+                                    <input type="radio" name="toChucDoanDang" id="chkDoanVien" value="doan">
+                                    Đoàn viên
+                                </label>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Ngày vào Đoàn</label>
+                                    <input id="NgayVaoDoan" type="date">
+                                </div>
+
+                                <label style="cursor: pointer;">
+                                    <input type="radio" name="toChucDoanDang" id="chkDangVien" value="dang">
+                                    Đảng viên
+                                </label>
+
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Ngày vào Đảng</label>
+                                    <input id="ngayVaoDang" type="date">
+                                </div>
+
+                                <label style="cursor: pointer;">
+                                    <input type="radio" name="toChucDoanDang" id="chkKhong" value="khong">
+                                    Không tham gia
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="tab" id="tab4">
+                            <div class="form-section-title">Quá trình học tập & kỷ luật</div>
+
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Loại</th>
+                                            <th>Nội dung</th>
+                                            <th>Thời gian</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="historyTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab" id="tab5">
+                            <div class="form-section-title">Chức vụ</div>
+
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Chức vụ</th>
+                                            <th>Ngày bắt đầu</th>
+                                            <th>Ngày kết thúc</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="workTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="save-row modern-save-row">
+                            <button type="button" class="btn-back" onclick="location.href='danh-sach.html'">
+                                ← Quay Lại
+                            </button>
+
+                            <button type="submit" class="btn-save">
+                                💾 Lưu Hồ Sơ
+                            </button>
+                        </div>
+                    </form>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/profile.js"></script>
+
+    <script>
+        // Tự động tính điểm
+        document.addEventListener("DOMContentLoaded", function () {
+            const diemInput = document.getElementById("Diem");
+            const diemThuongInput = document.getElementById("DiemThuong");
+            const tongDiemInput = document.getElementById("TongDiem");
+
+            if (diemInput && diemThuongInput && tongDiemInput) {
+                function tinhTongDiem() {
+                    const diem = parseFloat(diemInput.value) || 0;
+                    const diemThuong = parseFloat(diemThuongInput.value) || 0;
+                    tongDiemInput.value = (diem + diemThuong).toFixed(2);
+                }
+
+                diemInput.addEventListener("input", tinhTongDiem);
+                diemThuongInput.addEventListener("input", tinhTongDiem);
+            }
+        });
+
+        // Bảo mật phân quyền
+        const user = JSON.parse(localStorage.getItem("ql_user"));
+
+        if (!user) {
+            location.href = "login.html";
+        } else {
+            document.getElementById("sidebarUserName").textContent =
+                user.username || "Người dùng";
+
+            document.getElementById("sidebarUserRole").textContent =
+                user.role === "Admin" ? "Quản trị viên" :
+                    user.role === "Teacher" ? "Giảng viên cố vấn" :
+                        "Sinh viên";
+
+            if (user.role === "Student") {
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get("masv") !== user.maSV) {
+                    window.location.href = `hoso.html?masv=${user.maSV}`;
+                }
+
+                const leftPanel = document.querySelector(".profile-left-panel");
+                if (leftPanel) leftPanel.style.display = "none";
+
+                const grid = document.querySelector(".profile-modern-grid");
+                if (grid) grid.style.gridTemplateColumns = "1fr";
+
+                document.querySelectorAll(".sidebar-menu a").forEach(link => {
+                    const href = link.getAttribute("href") || "";
+                    const onclick = link.getAttribute("onclick") || "";
+                    if (!href.includes("hoso.html") && !onclick.includes("logout")) {
+                        link.style.display = "none";
+                    }
+                });
+                document.querySelectorAll(".menu-title").forEach(title => title.style.display = "none");
+
+                const btnSave = document.querySelector(".btn-save");
+                if (btnSave) btnSave.style.display = "none";
+                const btnBack = document.querySelector(".btn-back");
+                if (btnBack) btnBack.style.display = "none";
+
+                document.querySelectorAll(".admin-only, .teacher-only").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+
+            if (user.role === "Teacher") {
+                document.querySelectorAll(".admin-only:not(.teacher-only)").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("ql_user");
+            location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

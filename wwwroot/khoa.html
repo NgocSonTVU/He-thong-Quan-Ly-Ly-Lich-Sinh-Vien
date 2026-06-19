@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý khoa - QL Lý Lịch SV</title>
+    <link rel="stylesheet" href="/css/style.css?v=1001">
+</head>
+
+<body>
+    <div class="app-layout">
+
+        <aside class="app-sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon">🎓</div>
+                <div>
+                    <h2 style="font-size: 16px; line-height: 1.4; margin: 0;">
+                        Hệ Thống Quản Lý Lý<br>Lịch Sinh Viên
+                    </h2>
+                </div>
+            </div>
+
+            <div class="menu-title">TỔNG QUAN</div>
+            <nav class="sidebar-menu">
+                <a href="index.html">🏠 Trang chủ</a>
+            </nav>
+
+            <div class="menu-title">SINH VIÊN</div>
+            <nav class="sidebar-menu">
+                <a href="danh-sach.html">👥 Danh sách SV</a>
+                <a href="hoso.html">📋 Hồ sơ sinh viên</a>
+                <a class="admin-only teacher-only" href="them-sinh-vien.html">➕ Thêm sinh viên</a>
+            </nav>
+
+            <div class="menu-title">DANH MỤC</div>
+            <nav class="sidebar-menu">
+                <a href="lop.html">🏫 Khoa / Ngành / Lớp</a>
+                <a class="active admin-only" href="khoa.html">🏢 Quản lý khoa</a>
+                <a href="khenthuong.html">🏆 Khen thưởng</a>
+                <a href="#" onclick="logout()">🚪 Đăng xuất</a>
+            </nav>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">U</div>
+                <div>
+                    <b id="sidebarUserName">Người dùng</b>
+                    <p id="sidebarUserRole">Vai trò</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="app-main">
+
+            <header class="app-header">
+                <div>
+                    <h1>🏢 Quản lý khoa</h1>
+                    <p>Trang chủ / Danh mục / Quản lý khoa</p>
+                </div>
+
+                <div class="header-actions">
+                    <a href="index.html" class="header-btn">🏠 Trang chủ</a>
+                    <a href="lop.html" class="header-btn primary">🏫 Xem lớp học</a>
+                </div>
+            </header>
+
+            <section class="table-panel">
+                <div class="panel-title between">
+                    <h2>📋 Danh sách khoa</h2>
+                    <span class="badge-info">Danh mục khoa trong hệ thống</span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã khoa</th>
+                            <th>Tên khoa</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="facultyTable"></tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("ql_user"));
+
+        if (!user) {
+            location.href = "login.html";
+        } else if (user.role === "Student") {
+            // NẾU LÀ SINH VIÊN: Lập tức đẩy về trang hồ sơ
+            location.href = `hoso.html?masv=${user.maSV}`;
+        } else {
+            // Hiển thị tên người dùng cho Admin/Giảng viên
+            document.getElementById("sidebarUserName").textContent = user.username || "Người dùng";
+            document.getElementById("sidebarUserRole").textContent =
+                user.role === "Admin" ? "Quản trị viên" : "Giảng viên cố vấn";
+
+            if (user.role === "Teacher") {
+                document.querySelectorAll(".admin-only:not(.teacher-only)").forEach(x => {
+                    x.style.display = "none";
+                });
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("ql_user");
+            location.href = "login.html";
+        }
+    </script>
+
+    <script src="js/khoa.js"></script>
+
+</body>
+</html>
